@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Popup Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Chatbot toggle button */
+    .chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0078d7;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Popup container */
+    .chat-container {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 350px;
+      height: 450px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #0078d7;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 5px;
+      max-width: 80%;
+    }
+    .user {
+      background: #0078d7;
+      color: #fff;
+      align-self: flex-end;
+    }
+    .bot {
+      background: #e5e5ea;
+      color: #000;
+      align-self: flex-start;
+    }
+
+    .input-box {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    .input-box input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+    .input-box button {
+      padding: 10px 15px;
+      border: none;
+      background: #0078d7;
+      color: #fff;
+      cursor: pointer;
+    }
+
+
+  </style>
+</head>
+<body>
+	
+
+
+<img src ="PDM.png" width="100%" height="100%">
+  <!-- Toggle Button -->
+  <button class="chat-toggle" onclick="toggleChat()">💬</button>
+
+  <!-- Popup Chatbot -->
+  <div class="chat-container" id="chat-container">
+    <div class="chat-header">Chatbot</div>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="input-box">
+      <input type="text" id="user-input" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatContainer = document.getElementById("chat-container");
+    const chatBox = document.getElementById("chat-box");
+
+    function toggleChat() {
+      chatContainer.style.display =
+        chatContainer.style.display === "flex" ? "none" : "flex";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("user-input");
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      displayMessage(userText, "user");
+
+      setTimeout(() => {
+        const botReply = getBotResponse(userText);
+        displayMessage(botReply, "bot");
+      }, 500);
+
+      input.value = "";
+    }
+
+    function displayMessage(text, sender) {
+      const message = document.createElement("div");
+      message.classList.add("message", sender);
+      message.innerText = text;
+      chatBox.appendChild(message);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      input = input.toLowerCase();
+      if (input.includes("hello")) return "Hi there! How can I help you?";
+      if (input.includes("hi")) return "Hi there! How can I help you?";
+      if (input.includes("how are you")) return "I'm just code, but I'm doing great!";
+      if (input.includes("bye")) return "Goodbye! Have a nice day!";
+      if (input.includes("dm means")) return "DM means Digital Marketing";
+      if (input.includes("im means")) return "IM means Internet Marketing";
+      if (input.includes("kpi means")) return "KPI means Key Performance Indicator";
+      if (input.includes("roi means")) return "ROI means Return on Investment";
+      if (input.includes("b2b means")) return "B2B means Business to Business (Company to company)";
+      if (input.includes("b2c means")) return "B2C means Business to Consumer (Company to customer)";
+      if (input.includes("d2c means")) return "D2C means Direct to Consumer (Brand sells directly)";
+      if (input.includes("usp means")) return "USP means Unique Selling Proposition (What makes brand special)";
+      if (input.includes("cta means")) return "CTA means Call To Action (e.g., 'Buy now', 'Register')";
+      if (input.includes("cx means")) return "CX means Customer Experience (User’s overall experience)";
+      if (input.includes("ux means")) return "UX means User Experience (Ease of using website/app)";
+	
+      if (input.includes("seo means")) return "SEO means Search Engine Optimization (Ranking on Google)";
+      if (input.includes("sem means")) return "SEM means Search Engine Marketing (Paid + organic search)";
+      if (input.includes("serp means")) return "SERP means Search Engine Results Page (Google result page)";
+      if (input.includes("ctr means")) return "CTR means Click Through Rate (Clicks ÷ views)";
+      if (input.includes("cpc means")) return "CPC means Cost Per Click (Cost for one click)";
+      if (input.includes("cpm means")) return "CPM means Cost Per Thousand Impressions (Ad cost for 1000 views)";
+      if (input.includes("ppc means")) return "PPC means Pay Per Click (Paid ads model)";
+      if (input.includes("da means")) return "DA means Domain Authority (Website strength)";
+      if (input.includes("pa means")) return "PA means Page Authority (Page strength)";
+      if (input.includes("kw means")) return "KW means Keyword (Search word)";
+      if (input.includes("nlp means")) return "NLP means Natural Language Processing (AI understanding language)";
+
+
+  if (input.includes("smm means")) return "SMM means Social Media Marketing (Marketing on social media)";
+  if (input.includes("smo means")) return "SMO means Social Media Optimization (Improving social presence)";
+  if (input.includes("er means")) return "ER means Engagement Rate (Likes, comments, shares)";
+  if (input.includes("ugc means")) return "UGC means User Generated Content (Content by users)";
+  if (input.includes("im means")) return "IM means Influencer Marketing (Promotion via influencers)";
+  if (input.includes("reels means")) return "Reels means Short-form videos (Instagram/Facebook)";
+  
+  if (input.includes("rt means")) return "RT means Retweet (Twitter/X share)";
+  if (input.includes("dm means")) return "DM means Direct Message (Private message)";
+  
+  if (input.includes("edm means")) return "EDM means Electronic Direct Mail (Promotional email)";
+  if (input.includes("esp means")) return "ESP means Email Service Provider (Mailchimp, etc.)";
+  if (input.includes("or means")) return "OR means Open Rate (Email opens)";
+  if (input.includes("cr means")) return "CR means Conversion Rate (Action taken)";
+  if (input.includes("a/b means")) return "A/B means A/B Testing (Comparing two versions)";
+  if (input.includes("crm means")) return "CRM means Customer Relationship Management (Customer data system)";
+  if (input.includes("ma means")) return "MA means Marketing Automation (Automated marketing)";
+  
+  if (input.includes("cpl means")) return "CPL means Cost Per Lead (Cost to get one lead)";
+  if (input.includes("cpa means")) return "CPA means Cost Per Acquisition (Cost to get one customer)";
+  if (input.includes("roas means")) return "ROAS means Return on Ad Spend (Ad profit)";
+  if (input.includes("ltv means")) return "LTV means Lifetime Value (Total value of customer)";
+  if (input.includes("cac means")) return "CAC means Customer Acquisition Cost (Cost to acquire customer)";
+  if (input.includes("mql means")) return "MQL means Marketing Qualified Lead (Interested lead)";
+  if (input.includes("sql means")) return "SQL means Sales Qualified Lead (Ready-to-buy lead)";
+  
+  if (input.includes("cms means")) return "CMS means Content Management System (WordPress, etc.)";
+  if (input.includes("ai means")) return "AI means Artificial Intelligence (Smart automation)";
+  if (input.includes("ga means")) return "GA means Generative AI (AI that creates content)";
+  if (input.includes("cta means")) return "CTA means Call To Action (Action prompt)";
+  if (input.includes("tofu means")) return "TOFU means Top of Funnel (Awareness stage)";
+  if (input.includes("mofu means")) return "MOFU means Middle of Funnel (Consideration stage)";
+  if (input.includes("bofu means")) return "BOFU means Bottom of Funnel (Purchase stage)";
+  
+  if (input.includes("ga4 means")) return "GA4 means Google Analytics 4 (Website analytics)";
+  if (input.includes("bi means")) return "BI means Business Intelligence (Data insights)";
+  if (input.includes("etl means")) return "ETL means Extract, Transform, Load (Data process)";
+  if (input.includes("api means")) return "API means Application Programming Interface (Tool connection)";
+  if (input.includes("kpi means")) return "KPI means Key Performance Indicator (Success metrics)";
+  
+  if (input.includes("ml means")) return "ML means Machine Learning (AI learning from data)";
+  if (input.includes("nlp means")) return "NLP means Natural Language Processing (AI language understanding)";
+  if (input.includes("cdp means")) return "CDP means Customer Data Platform (Unified customer data)";
+  if (input.includes("cxm means")) return "CXM means Customer Experience Management (Managing experience)";
+  if (input.includes("martech means")) return "MARTECH means Marketing Technology (Tech used in marketing)";
+  if (input.includes("adtech means")) return "ADTECH means Advertising Technology (Tech for ads)";
+
+      return "Sorry, I don’t understand that yet.";
+    }
+  </script>
+</body>
+</html>
